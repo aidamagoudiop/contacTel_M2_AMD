@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="lib/jquery.mobile-1.4.5.min.css">
+    <link rel="stylesheet" href="css/index.css">
+
+    <script src="lib/jquery.min.js"></script>
+    <script src="lib/jquery.mobile-1.4.5.min.js"></script>
+    <script src="lib/jquery.mobile-1.4.5.min.map"></script>
+
+    <script src="cordova.js"></script>
+    <script type="module" src="js/index.js"></script>
+</head>
+
+<body>
+    <!-- Page d'accueil - Liste des contacts -->
+    <div id="homePage" data-role="page">
+        <div data-role="header" data-position="fixed">
+            <h1>ContacTel</h1>
+            <a href="#addContactPage" data-icon="plus" data-iconpos="notext" class="ui-btn-right">Ajouter</a>
+        </div>
+
+        <div role="main" class="ui-content">
+            <button id="refreshContacts" data-icon="refresh" data-iconpos="right">Actualiser les contacts</button>
+
+            <ul id="contactList" data-role="listview" data-inset="true" data-filter="true"
+                data-filter-placeholder="Rechercher un contact" data-autodividers="true">
+                <!-- Les contacts seront chargés dynamiquement ici -->
+            </ul>
+        </div>
+
+        <div data-role="footer" data-position="fixed">
+            <h4>AMD M@GLs &copy; 2026</h4>
+        </div>
+    </div>
+
+    <!-- Page de détail d'un contact -->
+    <div id="profilePage" data-role="page">
+        <div data-role="header" data-position="fixed">
+            <a href="#homePage" data-icon="home" data-iconpos="notext">Accueil</a>
+            <h1>Profil Contact</h1>
+
+            <a href="#editContactPage" id="editContactBtn" data-icon="edit" data-iconpos="notext" class="ui-btn-right">
+                Modifier
+            </a>
+            <a href="#" id="deleteContactBtn" data-icon="delete" data-iconpos="notext"
+                class="ui-btn ui-btn-inline ui-btn-b">
+                Supprimer
+            </a>
+        </div>
+
+        <div role="main" class="ui-content">
+            <div id="contactDetails">
+                <ul id="contactDetailList" data-role="listview" data-inset="true">
+                    <!-- Les détails du contact seront chargés dynamiquement -->
+                </ul>
+            </div>
+        </div>
+
+        <div data-role="footer" data-position="fixed">
+            <h4>AMD M@GLs &copy; 2026</h4>
+        </div>
+    </div>
+
+    <!-- Page d'ajout de contact -->
+    <div id="addContactPage" data-role="page">
+        <div data-role="header" data-position="fixed">
+            <a href="#homePage" data-icon="back" data-iconpos="notext">Retour</a>
+            <h1>Ajouter un contact</h1>
+        </div>
+
+        <div role="main" class="ui-content">
+            <form id="addContactForm">
+                <div data-role="fieldcontain">
+                    <label for="contactName">Nom complet:</label>
+                    <input type="text" name="contactName" id="contactName" placeholder="Entrez le nom">
+                </div>
+
+                <div data-role="fieldcontain">
+                    <label for="contactPhone">Téléphone:</label>
+                    <input type="tel" name="contactPhone" id="contactPhone" placeholder="Entrez le numéro">
+                </div>
+
+                <div data-role="fieldcontain">
+                    <label for="contactEmail">Email:</label>
+                    <input type="email" name="contactEmail" id="contactEmail" placeholder="Entrez l'email">
+                </div>
+
+                <button id="saveContact" type="submit" data-icon="check" data-iconpos="right">Enregistrer</button>
+            </form>
+        </div>
+
+        <div data-role="footer" data-position="fixed">
+            <h4>AMD M@GLs &copy; 2026</h4>
+        </div>
+    </div>
+
+
+    <!-- Page modification contact -->
+    <div id="editContactPage" data-role="page">
+
+        <div data-role="header" data-position="fixed">
+            <a href="#profilePage" data-icon="back" data-iconpos="notext">Retour</a>
+            <h1>Modifier Contact</h1>
+        </div>
+
+        <div role="main" class="ui-content">
+
+            <form id="editContactForm">
+
+                <input type="hidden" id="editContactId">
+
+                <div data-role="fieldcontain">
+                    <label for="editContactName">Nom complet</label>
+                    <input type="text" id="editContactName">
+                </div>
+
+                <div data-role="fieldcontain">
+                    <label for="editContactPhone">Téléphone</label>
+                    <input type="tel" id="editContactPhone">
+                </div>
+
+                <div data-role="fieldcontain">
+                    <label for="editContactEmail">Email</label>
+                    <input type="email" id="editContactEmail">
+                </div>
+
+                <button type="submit" data-icon="check">
+                    Enregistrer les modifications
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+</body>
+
+</html>

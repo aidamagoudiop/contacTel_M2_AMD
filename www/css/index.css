@@ -1,0 +1,85 @@
+/* Style général */
+.ui-content {
+    padding: 15px;
+}
+
+/* Style pour les images des contacts */
+#contactList img,
+#contactDetailList img {
+    border-radius: 50%;
+    object-fit: cover;
+    width: 60px;
+    height: 60px;
+}
+
+/* Style pour les détails du contact */
+#contactDetailList li {
+    padding: 10px;
+}
+
+#contactDetailList li[data-role="list-divider"] {
+    font-weight: bold;
+    background-color: #f0f0f0;
+}
+
+/* Style pour les boutons */
+button.ui-btn {
+    margin-top: 20px;
+}
+
+/* Style pour le formulaire d'ajout */
+#addContactForm .ui-field-contain {
+    margin: 15px 0;
+}
+
+/* Responsive design */
+@media screen and (max-width: 600px) {
+
+    #contactList img,
+    #contactDetailList img {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* Style pour les boutons d'action en en-tête */
+.ui-header .ui-btn-right {
+    display: flex;
+    gap: 5px;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    position: absolute;
+}
+
+.ui-header .ui-btn-right .ui-btn {
+    margin: 0 2px;
+}
+
+/* Style spécifique pour le bouton de suppression */
+#deleteContactBtn {
+    background-color: #686666 !important;
+    border-color: #686666 !important;
+    color: white !important;
+}
+
+#deleteContactBtn:hover {
+    background-color: #c0392b !important;
+}
+
+/* Animation de suppression */
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+}
+
+.contact-deleting {
+    animation: fadeOut 0.3s ease-out forwards;
+}

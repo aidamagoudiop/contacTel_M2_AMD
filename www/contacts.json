@@ -1,0 +1,21 @@
+
+
+
+[
+  {
+    "id": "101",
+    "displayName": "Aminata Ndiaye",
+    "phoneNumbers": [{ "type": "mobile", "value": "77 111 22 33" }],
+    "emails": [{ "type": "personal", "value": "aminata@gmail.com" }],
+    "photos": [{ "value": "img/avatar1.jpg" }],
+    "organizations": [{ "name": "Entreprise DakarTech" }]
+  },
+  {
+    "id": "102",
+    "displayName": "Cheikh Diop",
+    "phoneNumbers": [{ "type": "mobile", "value": "78 222 33 44" }],
+    "emails": [{ "type": "personal", "value": "cheikh@gmail.com" }],
+    "photos": [{ "value": "img/avatar2.png" }],
+    "organizations": [{ "name": "Startup Sénégal" }]
+  }
+]
